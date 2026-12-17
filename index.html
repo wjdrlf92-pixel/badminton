@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>배드민턴 팀짜기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="팀짜기">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a15);--ink:light-dark(#12211b,#eef5f1);--sub:light-dark(#52635b,#a5b8af);--line:light-dark(#d5ddd9,#2c3f37);--soft:light-dark(#eef3f0,#182a23);--court:light-dark(#0b6b4f,#0c5c45);--hot:#d93c1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;padding-bottom:150px;word-break:keep-all;overflow-wrap:anywhere}
+main,header{max-width:1000px;margin:auto;padding:16px}
+header{padding-bottom:0;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1,h2,.no{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:24px;margin:28px 0 10px}
+p{margin:6px 0}.sub{color:var(--sub);font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;background:var(--soft);padding:8px 14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);color:#fff;font-weight:700}
+input[type=text],textarea,select{width:100%;min-height:44px;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{resize:vertical;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.set>:last-child{grid-column:1/-1}
+.set span.t{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:10px}
+.step b{font-size:18px}.step button{font-size:22px;line-height:1;width:48px;padding:0}
+.seg{display:flex;background:var(--soft);border-radius:10px;border:0;margin:0;padding:0}
+.seg label{flex:1;position:relative;text-align:center}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:10px;padding:0 6px;font-weight:500}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--hot)}
+#courts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}
+.cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.no{font-size:22px}
+.court{position:relative;background:var(--court);color:#fff;border-radius:6px;padding:12px;height:188px;display:grid;grid-template-columns:1fr 1fr}
+.court::before{content:"";position:absolute;inset:10px;border:2px solid #ffffffb0;pointer-events:none;background:linear-gradient(#ffffff70,#ffffff70) 0 8px/100% 1.5px no-repeat,linear-gradient(#ffffff70,#ffffff70) 0 calc(100% - 8px)/100% 1.5px no-repeat,linear-gradient(90deg,transparent 34%,#ffffff70 34% calc(34% + 1.5px),transparent calc(34% + 1.5px) 66%,#ffffff70 66% calc(66% + 1.5px),transparent calc(66% + 1.5px))}
+.court::after{content:"";position:absolute;top:2px;bottom:2px;left:calc(50% - 2px);width:4px;background:#fff;border-radius:2px}
+.team{display:grid;align-content:space-evenly;padding:6px 10px;position:relative;z-index:1}
+.court .p{background:var(--court);color:#fff;width:100%;min-height:58px;padding:4px;line-height:1.25;font-size:18px;font-weight:700;border-radius:8px;overflow:hidden}
+.court small{display:block;font-size:13px;font-weight:400}
+.court .p.sel,.chip.sel{background:#fff;color:#a82a10;box-shadow:0 0 0 3px var(--hot)}
+.empty{grid-column:1/-1;place-self:center;z-index:2;background:var(--court);padding:6px 14px;text-align:center}
+.chip small{color:var(--sub);font-size:13px;font-weight:400;margin-left:5px}.chip.sel small{color:inherit}
+.acts{margin-top:18px}.acts button{flex:1 1 140px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:12px 0}
+#list button{min-height:64px;padding:6px 4px;font-size:18px;font-weight:700;line-height:1.25}
+#list small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+#list [aria-pressed=true]{background:var(--court);color:#fff}#list [aria-pressed=true] small{color:#fff}
+#list.ed button{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--hot)}#list.ed button small{color:var(--sub)}
+#lmode[aria-pressed=true],#emode[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:10px;max-width:560px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:300px;min-height:50px;font-weight:700;background:none}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#toast{position:fixed;z-index:6;left:16px;right:16px;bottom:84px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px}
+#toast button{background:none;text-decoration:underline;font-weight:700;flex:none}
+dialog{border:0;border-radius:16px;padding:20px;width:min(92vw,420px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog h2{margin-top:0}dialog .row button{flex:1}
+</style></head><body>
+<header><h1>배드민턴 팀짜기</h1><span class="sub" id="count"></span></header>
+
+<main id="v-game">
+  <div class="set">
+    <div><span class="t">코트 수</span><div class="step"><button id="c-minus" aria-label="코트 줄이기">−</button><b id="c-num">2</b><button id="c-plus" aria-label="코트 늘리기">+</button></div></div>
+    <div><span class="t">경기</span><fieldset class="seg" aria-label="경기 종류"><label><input type="radio" name="size" id="s2" value="2"><span>복식</span></label><label><input type="radio" name="size" id="s1" value="1"><span>단식</span></label></fieldset></div>
+    <div><span class="t">짜는 방식</span><fieldset class="seg" aria-label="짜는 방식"><label><input type="radio" name="mode" id="m-bal" value="bal"><span>실력 균형</span></label><label><input type="radio" name="mode" id="m-mix" value="mix"><span>혼복 우선</span></label><label><input type="radio" name="mode" id="m-rnd" value="rnd"><span>랜덤</span></label></fieldset></div>
+  </div>
+  <button class="go" id="fill" style="width:100%;min-height:52px"></button>
+  <div id="courts"></div>
+  <h2>대기</h2>
+  <div class="row" id="bench"></div>
+  <p class="sub">이름 두 개를 차례로 누르면 자리가 바뀌어요.</p>
+  <div class="row acts"><button id="shuffle">전체 다시 섞기</button><button id="endall">모두 끝, 다음 경기</button><button id="copy">카톡용 복사</button></div>
+</main>
+
+<main id="v-people" hidden>
+  <h2 style="margin-top:4px">오늘 온 사람을 누르세요</h2>
+  <div class="row"><button id="allon">모두 참석</button><button id="alloff">모두 해제</button><button id="lmode" aria-pressed="false">실력 정하기</button><button id="emode" aria-pressed="false">명단 수정</button></div><p class="sub" id="hint" hidden></p>
+  <div id="list"></div>
+  <button class="go" id="togame" style="width:100%;min-height:52px"></button>
+  <h2>새 선수</h2>
+  <form id="add">
+    <label for="names">이름 (여러 명은 쉼표나 줄바꿈으로)</label>
+    <textarea id="names" rows="2" placeholder="홍길동 남 상, 김영희 여 중"></textarea>
+    <fieldset class="seg" aria-label="성별"><label><input type="radio" name="sex" id="a-m" value="M" checked><span>남</span></label><label><input type="radio" name="sex" id="a-f" value="F"><span>여</span></label></fieldset>
+    <fieldset class="seg" aria-label="실력" id="a-lv"></fieldset>
+    <button class="go">선수 추가</button>
+  </form>
+  <h2>명단 옮기기</h2>
+  <p class="sub">명단은 이 핸드폰에만 저장돼요. 복사해서 다른 핸드폰의 새 선수 칸에 붙여 넣으면 그대로 옮겨져요.</p>
+  <button id="export">명단 복사</button>
+  <h2>새로운 날</h2>
+  <p class="sub">선수 명단은 두고 경기 수, 코트, 참석 표시를 비워요.</p>
+  <button id="newday">오늘 기록 비우기</button>
+  <p class="sub" id="status" role="status"></p>
+</main>
+
+<nav><button id="t-game" aria-pressed="true">경기</button><button id="t-people" aria-pressed="false">선수</button></nav>
+<div id="toast" role="status" hidden><span></span><button id="undo">되돌리기</button></div>
+<dialog id="dlg"><form id="edit" method="dialog">
+  <h2>선수 수정</h2><label for="e-name">이름</label><input type="text" id="e-name" maxlength="20">
+  <fieldset class="seg" aria-label="성별"><label><input type="radio" name="esex" id="e-m" value="M"><span>남</span></label><label><input type="radio" name="esex" id="e-f" value="F"><span>여</span></label></fieldset>
+  <fieldset class="seg" aria-label="실력" id="e-lv"></fieldset>
+  <div class="row"><button type="button" id="e-del">삭제</button><button type="button" id="e-x">취소</button><button class="go">저장</button></div>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='bmt-v1',LV={3:'상',2:'중',1:'하'},
+ esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({v:1,t:0,seq:0,players:[],courts:[null,null],hist:[],set:{size:2,mode:'bal'}});
+/* 처음 설치했을 때 들어 있는 고정멤버 */
+const FIXED={M:'서정길 김장연 백경윤 고승준 김찬교 박지용 최정원',F:'장지은 고정연 문사현 박채연 이서진 정은 정주이 최수빈'};
+const first=()=>{const s=blank();for(const sex of['M','F'])for(const name of FIXED[sex].split(' '))s.players.push({id:'m'+(s.players.length+1),name,sex,lv:2,on:false,n:0,base:0,last:0});return s};
+let S=first(),dirty=false,sel=null,undo=[],ed='',tab='game',editId=null,toastT;
+try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&l.s&&l.s.v===1){S=l.s;dirty=!!l.dirty}}catch(e){}
+for(const [id,n] of [['a-lv','lv'],['e-lv','elv']])$(id).innerHTML=[3,2,1].map(k=>`<label><input type="radio" name="${n}" id="${n}${k}" value="${k}"${k===2?' checked':''}><span>${LV[k]}</span></label>`).join('');
+const radio=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const P=id=>S.players.find(p=>p.id===id);
+const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+const onCourt=()=>new Set(S.courts.flatMap(g=>g?g.t.flat():[]));
+const bench=()=>{const c=onCourt();return S.players.filter(p=>p.on&&!c.has(p.id)).sort((a,b)=>(a.n+a.base)-(b.n+b.base)||a.last-b.last)};
+
+/* 팀 짜기: 적게 친 사람 우선, 그다음 실력·성별 균형과 파트너 중복을 점수로 매겨 자리를 바꿔 가며 개선 */
+function assign(cands,games,size,mode,hist,avoid){
+  const per=size*2,need=games*per,mate={},opp={},inc=(m,a,b)=>{const k=key(a,b);m[k]=(m[k]||0)+1};
+  for(const h of hist){for(const t of h.t)if(t[1])inc(mate,t[0],t[1]);for(const a of h.t[0])for(const b of h.t[1])inc(opp,a,b)}
+  const prio=new Map(),min=Math.min(...cands.map(p=>p.n+p.base));
+  cands.forEach((p,i)=>prio.set(p.id,(p.n+p.base-min)*1000+i*(mode==='mix'?1:4)));
+  const gameCost=g=>{
+    const A=g.slice(0,size),B=g.slice(size);let c=0;
+    for(const t of[A,B])if(size===2){const k=key(t[0].id,t[1].id);c+=(mate[k]||0)*30+(avoid.has(k)?15:0)}
+    for(const a of A)for(const b of B)c+=(opp[key(a.id,b.id)]||0)*(size===1?30:8)+(size===1&&avoid.has(key(a.id,b.id))?15:0);
+    if(mode!=='rnd'){
+      const sum=t=>t.reduce((s,p)=>s+p.lv,0),men=t=>t.filter(p=>p.sex==='M').length,d=sum(A)-sum(B),m=men(A)-men(B);
+      c+=d*d*25+m*m*12;
+      const lv=g.map(p=>p.lv);c+=(Math.max(...lv)-Math.min(...lv))*2;
+      if(mode==='mix')c+=size===2?((men(A)!==1)+(men(B)!==1))*60:(m?0:60);
+    }
+    return c};
+  const cost=a=>{let c=0;for(let i=0;i<need;i+=per)c+=gameCost(a.slice(i,i+per));for(let i=0;i<need;i++)c+=prio.get(a[i].id);return c};
+  let best=null,bc=Infinity;
+  for(let r=0;r<8;r++){
+    const a=cands.slice(),mix=(lo,hi)=>{for(let i=hi-1;i>lo;i--){const j=lo+Math.floor(Math.random()*(i-lo+1));[a[i],a[j]]=[a[j],a[i]]}};
+    mix(0,need);let c=cost(a);
+    for(let k=0;k<1500;k++){
+      const i=Math.floor(Math.random()*need),j=Math.floor(Math.random()*a.length);if(i===j)continue;
+      [a[i],a[j]]=[a[j],a[i]];const n=cost(a);if(n<=c)c=n;else[a[i],a[j]]=[a[j],a[i]];
+    }
+    if(c<bc){bc=c;best=a.slice()}
+  }
+  const out=[];for(let i=0;i<need;i+=per){const g=best.slice(i,i+per).map(p=>p.id);out.push({t:[g.slice(0,size),g.slice(size)]})}
+  return out;
+}
+const room=()=>Math.min(S.courts.filter(g=>!g).length,Math.floor(bench().length/(S.set.size*2)));
+function fill(avoid=new Set()){
+  const n=room();if(!n)return 0;
+  const g=assign(bench(),n,S.set.size,S.set.mode,S.hist,avoid);
+  S.courts=S.courts.map(c=>c||g.shift()||null);return n;
+}
+function end(i){const g=S.courts[i];if(!g)return;S.hist.push({t:g.t});if(S.hist.length>300)S.hist.shift();S.seq++;for(const id of g.t.flat()){const p=P(id);if(p){p.n++;p.last=S.seq}}S.courts[i]=null}
+function pull(id){ /* 코트에서 빠질 때: 대기 1순위로 채우고, 없으면 코트를 비운다 */
+  const i=S.courts.findIndex(g=>g&&g.t.flat().includes(id));if(i<0)return;
+  const b=bench().find(p=>p.id!==id);if(b)S.courts[i].t=S.courts[i].t.map(t=>t.map(x=>x===id?b.id:x));else S.courts[i]=null}
+function join(p){const o=S.players.filter(q=>q.on&&q!==p).map(q=>q.n+q.base);p.base=o.length?Math.max(0,Math.min(...o)-p.n):0;p.on=true}
+
+/* 저장 */
+let ref=null,ready=false,busy=false;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:S,dirty}))}catch(e){}};
+const stat=t=>$('status').textContent=t;
+let remote=null;
+async function push(){
+  if(!ref||!ready||busy||!dirty)return;busy=true;const t=S.t,json=JSON.stringify(S);let ok=false;
+  try{await ref.set({json,t});ok=true;remote=json;if(S.t===t){dirty=false;local()}stat('저장했어요. 다른 기기에서도 같은 명단이 보여요.')}
+  catch(e){
+    if(/perm|denied|forbid|unauth/i.test((e&&e.code||'')+' '+(e&&e.message||''))){dirty=false;if(remote){S=JSON.parse(remote);undo=[]}local();render();toast('보기만 할 수 있어서 저장되지 않았어요');stat('보기 전용이에요.')}
+    else stat('인터넷이 불안정해 이 기기에만 저장했어요. 연결되면 다시 올려요.')}
+  busy=false;if(ok&&dirty)push();
+}
+function touch(){S.t=Math.max(Date.now(),S.t+1);dirty=true;local();push()}
+function commit(fn,msg){const b=JSON.stringify(S);const r=fn();if(r===false)return;undo.push(b);if(undo.length>30)undo.shift();sel=null;touch();render();if(msg)toast(msg,true)}
+function toast(m,u){const t=$('toast');t.firstElementChild.textContent=m;$('undo').hidden=!u;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,6000)}
+addEventListener('online',push);
+(async()=>{
+  stat('이 기기에 저장 중이에요.');
+  try{
+    const db=await window.claude?.use?.('db');if(!db)return;
+    ref=db.doc('app/state');
+    ref.onSnapshot(s=>{
+      if(s.metadata&&s.metadata.fromCache)return;
+      const d=s.exists?s.data():null,first=!ready;ready=true;
+      let r=null;try{r=d&&JSON.parse(d.json)}catch(e){}
+      if(r)remote=d.json;
+      if(r&&r.v===1&&r.t!==S.t&&(!dirty||r.t>S.t||(first&&!S.players.length))){S=r;dirty=false;undo=[];sel=null;local();render()}
+      else if(first&&!r&&S.players.length)dirty=true;
+      stat('저장했어요. 다른 기기에서도 같은 명단이 보여요.');push();
+    },()=>stat('이 기기에만 저장 중이에요.'));
+  }catch(e){}
+})();
+
+/* 화면 */
+const lab=p=>(p.sex==='M'?'남':'여')+' '+LV[p.lv];
+function render(){
+  const b=bench(),on=S.players.filter(p=>p.on).length,n=room(),per=S.set.size*2;
+  $('count').textContent=on?`참석 ${on}명`:'';
+  $('c-num').textContent=S.courts.length;$('c-minus').disabled=S.courts.length<2;$('c-plus').disabled=S.courts.length>9;
+  $('s'+S.set.size).checked=true;$('m-'+S.set.mode).checked=true;
+  const empty=S.courts.some(g=>!g),any=S.courts.some(g=>g);
+  $('fill').hidden=!empty;
+  $('fill').textContent=n?(any?'빈 코트 팀 짜기':'팀 짜기'):S.players.length?`오늘 온 사람 고르기 (${per}명부터)`:'선수 등록하기';
+  $('courts').innerHTML=S.courts.map((g,i)=>`<section><div class="cap"><span class="no">${i+1}번 코트</span>${g?`<button data-end="${i}">경기 끝</button>`:''}</div><div class="court">${
+    g?g.t.map(t=>`<div class="team">${t.map(id=>{const p=P(id);return p?`<button class="p${sel===id?' sel':''}" data-p="${esc(id)}" aria-pressed="${sel===id}">${esc(p.name)}<small>${lab(p)}</small></button>`:''}).join('')}</div>`).join(''):`<div class="empty">비어 있어요</div>`}</div></section>`).join('');
+  $('bench').innerHTML=b.map(p=>`<button class="chip${sel===p.id?' sel':''}" data-p="${esc(p.id)}" aria-pressed="${sel===p.id}">${esc(p.name)}<small>${lab(p)}, ${p.n}경기</small></button>`).join('')||'<span class="sub">기다리는 사람이 없어요.</span>';
+  $('shuffle').disabled=$('endall').disabled=$('copy').disabled=!any;
+  $('list').className=ed?'ed':'';$('hint').hidden=!ed;$('hint').textContent=ed==='lv'?'이름을 누를 때마다 상, 중, 하로 바뀌어요.':'고칠 이름을 누르세요.';
+  for(const [b,m,x,y] of [['lmode','lv','실력 정하기','실력 다 정했어요'],['emode','ed','명단 수정','수정 마치기']]){$(b).setAttribute('aria-pressed',ed===m);$(b).textContent=ed===m?y:x}
+  $('list').innerHTML=[...S.players].sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(p=>`<button id="on-${esc(p.id)}" data-on="${esc(p.id)}"${ed?` aria-label="${esc(p.name)} 수정"`:` aria-pressed="${p.on}"`}>${esc(p.name)}<small>${lab(p)}${p.n?`, ${p.n}경기`:''}</small></button>`).join('')||'<span class="sub" style="grid-column:1/-1">아직 선수가 없어요. 아래에서 추가해 주세요.</span>';
+  $('togame').hidden=!on||ed;$('togame').textContent=n?`${on}명으로 팀 짜기`:'경기 화면으로';
+  $('export').disabled=$('allon').disabled=$('alloff').disabled=$('newday').disabled=!S.players.length;
+}
+function show(t){tab=t;for(const k of['game','people']){$('v-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-pressed',k===t)}scrollTo(0,0)}
+$('t-game').onclick=()=>show('game');$('t-people').onclick=()=>show('people');
+$('undo').onclick=()=>{if(!undo.length)return;const t=S.t;S=JSON.parse(undo.pop());S.t=t;sel=null;touch();render();$('toast').hidden=true};
+$('fill').onclick=()=>room()?commit(()=>{fill()},'팀을 짰어요'):show('people');
+$('shuffle').onclick=()=>commit(()=>{const av=new Set();for(const g of S.courts)if(g){if(g.t[0].length===2)for(const t of g.t)av.add(key(t[0],t[1]));else av.add(key(g.t[0][0],g.t[1][0]))}S.courts=S.courts.map(()=>null);fill(av)},'다시 섞었어요');
+$('endall').onclick=()=>commit(()=>{S.courts.forEach((g,i)=>end(i));fill()},'다음 경기 팀을 짰어요');
+$('c-plus').onclick=()=>commit(()=>{S.courts.push(null)});
+$('c-minus').onclick=()=>commit(()=>{const i=S.courts.lastIndexOf(null);S.courts.splice(i<0?S.courts.length-1:i,1)},'코트를 줄였어요');
+for(const n of['size','mode'])document.querySelectorAll(`input[name=${n}]`).forEach(r=>r.onchange=()=>commit(()=>{S.set[n]=n==='size'?+r.value:r.value},S.courts.some(g=>g)?'다음에 짜는 팀부터 적용돼요':''));
+$('copy').onclick=async()=>{
+  const nm=id=>P(id)?.name||'',b=bench();
+  const txt=S.courts.map((g,i)=>g&&`${i+1}번 코트: ${g.t.map(t=>t.map(nm).join(', ')).join(' vs ')}`).filter(Boolean).join('\n')+(b.length?'\n대기: '+b.map(p=>p.name).join(', '):'');
+  try{await navigator.clipboard.writeText(txt);toast('복사했어요. 카톡에 붙여 넣으세요.')}catch(e){toast('이 브라우저에서는 복사가 안 돼요')}};
+$('export').onclick=async()=>{try{await navigator.clipboard.writeText(S.players.map(p=>p.name+' '+lab(p)).join('\n'));toast('명단을 복사했어요')}catch(e){toast('이 브라우저에서는 복사가 안 돼요')}};
+$('v-game').addEventListener('click',e=>{
+  const en=e.target.closest('[data-end]'),pb=e.target.closest('[data-p]');
+  if(en){const i=+en.dataset.end;commit(()=>{end(i);fill()},`${i+1}번 코트 경기를 마쳤어요`)}
+  else if(pb){const id=pb.dataset.p;
+    if(!sel||sel===id){sel=sel?null:id;render();return}
+    const a=sel,c=onCourt();if(!c.has(a)&&!c.has(id)){sel=id;render();return}
+    commit(()=>{S.courts=S.courts.map(g=>g&&{t:g.t.map(t=>t.map(x=>x===a?id:x===id?a:x))})},'자리를 바꿨어요')}
+});
+$('add').onsubmit=e=>{e.preventDefault();
+  const add=[],dup=[];
+  for(const raw of $('names').value.split(/[,\n，、]+/)){
+    let w=raw.trim().split(/\s+/).filter(Boolean),sex=radio('sex'),lv=+radio('lv');
+    while(w.length>1){const x=w[w.length-1].toUpperCase().replace(/^([남여])자$/,'$1');if(/^[남여]$/.test(x))sex=x==='남'?'M':'F';else if({상:3,중:2,하:1}[x])lv={상:3,중:2,하:1}[x];else break;w.pop()}
+    const name=w.join(' ').slice(0,20);if(!name)continue;
+    if([...S.players,...add].some(p=>p.name===name))dup.push(name);else add.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,sex,lv,on:false,n:0,base:0,last:0});
+  }
+  if(!add.length){toast(dup.length?`${dup.join(', ')}: 이미 있는 이름이에요`:'이름을 넣어 주세요');return}
+  commit(()=>{for(const p of add){join(p);S.players.push(p)}},`${add.length}명 추가했어요${dup.length?`. 이미 있는 이름: ${dup.join(', ')}`:''}`);
+  $('names').value='';$('names').focus()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!b)return;const id=b.dataset.on,p=P(id);
+  if(ed==='lv'){commit(()=>{const p=P(id);p.lv=p.lv===1?3:p.lv-1});$('on-'+id)?.focus({preventScroll:true});return}
+  if(ed){editId=id;$('e-name').value=p.name;$(p.sex==='M'?'e-m':'e-f').checked=true;$('elv'+p.lv).checked=true;$('dlg').showModal();return}
+  const on=!p.on,was=onCourt().has(id);
+  commit(()=>{const p=P(id);if(on)join(p);else{pull(id);p.on=false}},was?'코트에서 뺐어요':'');$('on-'+id)?.focus({preventScroll:true})});
+$('emode').onclick=()=>{ed=ed==='ed'?'':'ed';render()};$('lmode').onclick=()=>{ed=ed==='lv'?'':'lv';render()};
+$('togame').onclick=()=>{if(room())commit(()=>{fill()},'팀을 짰어요');show('game')};
+$('e-x').onclick=()=>$('dlg').close();
+$('e-del').onclick=()=>{$('dlg').close();const p=P(editId);if(p)commit(()=>{pull(p.id);S.players=S.players.filter(q=>q.id!==p.id)},`${p.name} 선수를 삭제했어요`)};
+$('edit').onsubmit=e=>{e.preventDefault();const name=$('e-name').value.trim(),p=P(editId);
+  if(!name||S.players.some(q=>q.id!==editId&&q.name===name)){$('dlg').close();toast(name?'이미 있는 이름이에요':'이름이 비어 있어 저장하지 않았어요');return}
+  $('dlg').close();if(p)commit(()=>{p.name=name;p.sex=radio('esex');p.lv=+radio('elv')},'수정했어요')};
+$('allon').onclick=()=>commit(()=>{for(const p of S.players)if(!p.on)join(p)},'모두 참석으로 바꿨어요');
+$('alloff').onclick=()=>commit(()=>{for(const p of S.players)p.on=false;S.courts=S.courts.map(()=>null)},'모두 해제했어요');
+$('newday').onclick=()=>commit(()=>{for(const p of S.players){p.on=false;p.n=p.base=p.last=0}S.courts=S.courts.map(()=>null);S.hist=[];S.seq=0},'오늘 기록을 비웠어요');
+const start=d=>{if(d&&d.tab){show(d.tab);$('names').value=d.names||''}render()};
+render();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,names:$('names').value}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+if(!S.players.length&&!hot?.data)show('game');
+}
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+</body></html>
